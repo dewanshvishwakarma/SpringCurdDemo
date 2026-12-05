@@ -1,4 +1,33 @@
 package com.DV.SpringCurdDemo.Service;
 
+import com.DV.SpringCurdDemo.Entity.Student;
+import com.DV.SpringCurdDemo.Repository.StudentRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
 public class StudentService {
+
+    @Autowired
+    private StudentRepo repo;
+
+    public Student saveStudent(Student student){
+        Student studentResponce=repo.save(student);
+        return student;
+    }
+
+    public Student getOneStudent(long id){
+        Optional<Student> s=repo.findById(id);
+
+        if(s.isPresent()){
+            return s.get();
+        }
+
+        return null;
+    }
+
+    // implement business logic
 }
