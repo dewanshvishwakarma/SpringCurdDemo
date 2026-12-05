@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -27,6 +28,14 @@ public class StudentService {
         }
 
         return null;
+    }
+
+
+
+
+    public List<Student> getAll_Student(){
+        List<Student> all=repo.findAll();
+        return all;
     }
 
     // implement business logic
