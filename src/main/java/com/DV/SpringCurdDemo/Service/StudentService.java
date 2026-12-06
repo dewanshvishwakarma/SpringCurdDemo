@@ -17,7 +17,7 @@ public class StudentService {
 
     public Student saveStudent(Student student){
         Student studentResponce=repo.save(student);
-        return student;
+        return studentResponce;
     }
 
     public Student getOneStudent(long id){
@@ -36,6 +36,38 @@ public class StudentService {
     public List<Student> getAll_Student(){
         List<Student> all=repo.findAll();
         return all;
+    }
+
+
+
+    public Student updateStudent(Long id, Student studentReq) {
+        Optional<Student> existingStudent = repo.findById(id);
+
+        if(existingStudent.isEmpty()) {
+            return null;
+        }
+
+        Student studentToSave = existingStudent.get();
+
+        studentToSave.setName(studentReq.getName());
+         studentToSave.setCourse(studentReq.getCourse());
+        studentToSave.setEmail(studentReq.getEmail());
+        studentToSave.setAge(studentReq.getAge());
+
+        return repo.save(studentToSave);
+    }
+
+
+    public boolean deleteStudent(long id){
+        Boolean response=repo.existsById(id);
+
+        if(!response){
+            return false;
+        }
+
+        repo.deleteById(id);
+
+        return true;
     }
 
     // implement business logic
