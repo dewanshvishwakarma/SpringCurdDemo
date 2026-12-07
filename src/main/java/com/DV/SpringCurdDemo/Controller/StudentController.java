@@ -17,6 +17,7 @@ public class StudentController {
     private StudentService studentService;
 
     // handle http request
+
     @PostMapping("/create")
     public ResponseEntity<Student> createStudent(@RequestBody Student student){
       Student CreateStu=studentService.saveStudent(student);
