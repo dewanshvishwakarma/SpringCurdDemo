@@ -13,7 +13,4 @@ public class SpringCurdDemoApplication {
 		SpringApplication.run(SpringCurdDemoApplication.class, args);
         System.out.println("hello brother");
 	}
-
-
-
 }
