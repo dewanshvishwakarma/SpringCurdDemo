@@ -7,6 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Table;
 
+
+//entity class that map to relational database
+
+
 @Entity
 @Table(name = "students")
 public class Student {
